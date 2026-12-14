@@ -1,0 +1,19 @@
+name: Mirror Upstream Repository
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # Runs daily at 04:17 UTC
+  workflow_dispatch:    # Lets you run the sync manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Force sync main branch with upstream
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh repo sync ${{ github.repository }} -b main --force
+
