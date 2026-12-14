@@ -2,8 +2,8 @@ name: Mirror Upstream Repository
 
 on:
   schedule:
-    - cron: '17 4 * * *' # Runs daily at 04:17 UTC
-  workflow_dispatch:    # Lets you run the sync manually anytime
+    - cron: '17 4 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,8 +12,13 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - name: Force sync main branch with upstream
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh repo sync ${{ github.repository }} -b main --force
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch upstream and force-push to main
+        run: |
+          git remote add upstream https://github.com
+          git fetch upstream main
+          git push origin refs/remotes/upstream/main:refs/heads/main --force
 
