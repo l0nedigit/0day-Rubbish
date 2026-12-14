@@ -18,7 +18,7 @@ jobs:
 
       - name: Fetch upstream and force-push to main
         run: |
-          git remote add upstream https://github.com
+          git remote add upstream https://github.com/Exploit-Garbage/0day-Rubbish.git 
           git fetch upstream main
           git push origin refs/remotes/upstream/main:refs/heads/main --force
 
